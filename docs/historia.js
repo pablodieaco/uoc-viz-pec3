@@ -132,14 +132,14 @@ const graficos = {
 };
 
 function dispersion(ancho) {
-  const w = Math.max(220, Math.floor((ancho - 110) / 2));
+  const w = anchoFaceta(ancho);
   const resaltado = "datum.mes == mes_sel";
   return {
     $schema: "https://vega.github.io/schema/vega-lite/v5.json",
     data: { url: "datos/ocupacion_precio_diario.csv" },
     params: [{ name: "mes_sel", value: "ago",
                bind: { input: "select", options: MESES, labels: MESES_LARGOS, name: "Mes resaltado:" } }],
-    facet: { column: { field: "hotel", type: "nominal", sort: ["Algarve", "Lisboa"], title: null } },
+    facet: facetaHotel(ancho),
     spec: {
       width: w, height: 300,
       mark: { type: "circle", size: 30 },
@@ -159,6 +159,82 @@ function dispersion(ancho) {
       }
     },
     resolve: { scale: { y: "shared" } }
+  };
+}
+
+// ---- Origen del huésped (colores propios, distintos de los de los hoteles)
+const ORIGEN = {
+  domain: ["Portugal", "España", "Otros extranjeros"],
+  barras: ["#009E73", "#CC79A7", "#D0D7DE"],   // «otros» en gris claro: es el fondo de la escena
+  lineas: ["#009E73", "#CC79A7", "#8C959F"]
+};
+const renombraOrigen = { calculate: "datum.origen == 'Resto de extranjeros' ? 'Otros extranjeros' : datum.origen", as: "origen" };
+// En pantallas estrechas los dos paneles van uno encima del otro
+const ESTRECHO = 560;
+const anchoFaceta = ancho => ancho < ESTRECHO ? Math.max(200, ancho - 70) : Math.max(220, Math.floor((ancho - 110) / 2));
+const facetaHotel = ancho => ancho < ESTRECHO
+  ? { row: { field: "hotel", type: "nominal", sort: ["Algarve", "Lisboa"], title: null,
+             header: { labelAngle: 0, labelOrient: "top", labelAnchor: "start", labelAlign: "left" } } }
+  : { column: { field: "hotel", type: "nominal", sort: ["Algarve", "Lisboa"], title: null } };
+
+function origen(ancho) {
+  return {
+    $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+    data: { url: "datos/origen_mensual.csv" },
+    transform: [renombraOrigen,
+      { calculate: "indexof(['Portugal','España','Otros extranjeros'], datum.origen)", as: "orden" },
+      { stack: "pct_noches", groupby: ["hotel", "mes"], sort: [{ field: "orden", order: "ascending" }], as: ["y0", "y1"] },
+      { calculate: "(datum.y0 + datum.y1) / 2", as: "ymedio" }],
+    facet: facetaHotel(ancho),
+    spec: {
+      width: anchoFaceta(ancho), height: 260,
+      layer: [
+        { mark: { type: "bar", stroke: "white", strokeWidth: 1.5, cornerRadius: 1 },
+          encoding: {
+            x: ejeMes,
+            y: { field: "y0", type: "quantitative", title: "% de noches ocupadas", scale: { domain: [0, 100] } },
+            y2: { field: "y1" },
+            color: { field: "origen", type: "nominal", scale: { domain: ORIGEN.domain, range: ORIGEN.barras }, legend: null },
+            tooltip: [
+              { field: "mes", title: "Mes" }, { field: "origen", title: "Origen" },
+              { field: "pct_noches", type: "quantitative", format: ".0f", title: "% de noches" },
+              { field: "adr_media", type: "quantitative", format: ".0f", title: "Precio medio (€)" }
+            ]
+          } },
+        { transform: [{ filter: "datum.mes == 'ago' && datum.origen != 'Otros extranjeros' && datum.pct_noches >= 8" }],
+          mark: { type: "text", color: "white", fontWeight: "bold", fontSize: 11 },
+          encoding: { x: ejeMes, y: { field: "ymedio", type: "quantitative" },
+                      text: { field: "pct_noches", type: "quantitative", format: ".0f" } } }
+      ]
+    }
+  };
+}
+
+function antelacion(ancho) {
+  return {
+    $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+    data: { url: "datos/agosto_antelacion.csv" },
+    transform: [renombraOrigen],
+    facet: facetaHotel(ancho),
+    spec: {
+      width: anchoFaceta(ancho), height: 260,
+      encoding: {
+        x: { field: "antelacion", type: "ordinal", title: "Días de antelación de la reserva",
+             sort: ["0-14 días", "15-60 días", "61-120 días", "más de 120 días"],
+             axis: { labelAngle: 0, grid: false, labelExpr: "replace(replace(datum.label, ' días', ''), 'más de ', '>')" } },
+        y: { field: "adr_mediana", type: "quantitative", title: "Precio mediano en agosto (€)" },
+        color: { field: "origen", type: "nominal", scale: { domain: ORIGEN.domain, range: ORIGEN.lineas }, legend: null }
+      },
+      layer: [
+        { mark: { type: "line", strokeWidth: 2 } },
+        { mark: { type: "point", filled: true, size: 70, stroke: "white", strokeWidth: 2, opacity: 1 },
+          encoding: { tooltip: [
+            { field: "origen", title: "Origen" }, { field: "antelacion", title: "Antelación" },
+            { field: "adr_mediana", type: "quantitative", format: ".0f", title: "Precio mediano (€)" },
+            { field: "reservas", type: "quantitative", title: "Reservas" }
+          ] } }
+      ]
+    }
   };
 }
 
@@ -191,19 +267,33 @@ async function tablas() {
   tabla("t-controles", ["Control", "Algarve", "Lisboa"],
     controles.map(k => [k, "×" + num(c.find(d => d.control === k && d.hotel === "Algarve").ratio, 2),
                            "×" + num(c.find(d => d.control === k && d.hotel === "Lisboa").ratio, 2)]));
+  const o = await leer("datos/origen_mensual.csv");
+  const pct = (h, k, ori) => num((o.find(d => d.hotel === h && d.mes === k && d.origen === ori) || {}).pct_noches);
+  tabla("t-origen", ["Mes", "Algarve: Portugal", "España", "Otros", "Lisboa: Portugal", "España", "Otros"],
+    MESES.map(k => [k, ...["Algarve", "Lisboa"].flatMap(h =>
+      ["Portugal", "España", "Resto de extranjeros"].map(ori => pct(h, k, ori) + " %"))]));
+  const a = await leer("datos/agosto_antelacion.csv");
+  tabla("t-antelacion", ["Hotel", "Origen", "Antelación", "Precio mediano (€)", "Reservas"],
+    a.map(d => [d.hotel, d.origen === "Resto de extranjeros" ? "Otros extranjeros" : d.origen, d.antelacion,
+                num(d.adr_mediana), num(d.reservas)]));
 }
 
 // ---- Arranque
 for (const [id, spec] of Object.entries(graficos)) vegaEmbed("#" + id, spec, OPCIONES);
-const contDisp = document.getElementById("g-dispersion");
-let anchoDisp = contDisp.clientWidth;
-vegaEmbed(contDisp, dispersion(anchoDisp), OPCIONES);
-window.addEventListener("resize", () => {
-  if (Math.abs(contDisp.clientWidth - anchoDisp) > 40) {
-    anchoDisp = contDisp.clientWidth;
-    vegaEmbed(contDisp, dispersion(anchoDisp), OPCIONES);
+// Los gráficos con dos paneles (uno por hotel) necesitan el ancho en píxeles
+const facetados = { "g-dispersion": dispersion, "g-origen": origen, "g-antelacion": antelacion };
+const anchos = {};
+function pintaFacetados(forzar) {
+  for (const [id, crear] of Object.entries(facetados)) {
+    const el = document.getElementById(id);
+    if (forzar || Math.abs(el.clientWidth - anchos[id]) > 40) {
+      anchos[id] = el.clientWidth;
+      vegaEmbed(el, crear(anchos[id]), OPCIONES);
+    }
   }
-});
+}
+pintaFacetados(true);
+window.addEventListener("resize", () => pintaFacetados(false));
 tablas();
 
 // Paso activo en la barra de navegación

@@ -45,7 +45,11 @@ h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.1; margin: .4rem 0 1r
 .marca { width: .8rem; height: .8rem; border-radius: 50%; display: inline-block; }
 .marca.algarve, .leyenda i.algarve { background: var(--algarve); }
 .marca.lisboa, .leyenda i.lisboa { background: var(--lisboa); }
-
+/* Origen del huésped: colores propios para no confundirse con los hoteles */
+.leyenda i.portugal { background: #009E73; height: .7rem; width: .7rem; }
+.leyenda i.espana { background: #CC79A7; height: .7rem; width: .7rem; }
+.leyenda i.otros { background: #D0D7DE; height: .7rem; width: .7rem; }
+.leyenda i.otros-linea { background: #8C959F; }
 section { padding-top: 3.5rem; scroll-margin-top: 2.5rem; }
 h2 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 .8rem; }
 h3 { font-size: 1.15rem; margin: 2.2rem 0 .5rem; }
