@@ -1,0 +1,25 @@
+hotel,origen,antelacion,reservas,pct_reservas
+Algarve,España,0-14 días,55,26.2
+Algarve,España,15-60 días,80,38.1
+Algarve,España,61-120 días,47,22.4
+Algarve,España,más de 120 días,28,13.3
+Algarve,Portugal,0-14 días,130,32.8
+Algarve,Portugal,15-60 días,69,17.4
+Algarve,Portugal,61-120 días,88,22.2
+Algarve,Portugal,más de 120 días,109,27.5
+Algarve,Resto de extranjeros,0-14 días,81,18.8
+Algarve,Resto de extranjeros,15-60 días,102,23.7
+Algarve,Resto de extranjeros,61-120 días,64,14.8
+Algarve,Resto de extranjeros,más de 120 días,184,42.7
+Lisboa,España,0-14 días,96,38.2
+Lisboa,España,15-60 días,70,27.9
+Lisboa,España,61-120 días,31,12.4
+Lisboa,España,más de 120 días,54,21.5
+Lisboa,Portugal,0-14 días,221,62.6
+Lisboa,Portugal,15-60 días,45,12.7
+Lisboa,Portugal,61-120 días,21,5.9
+Lisboa,Portugal,más de 120 días,66,18.7
+Lisboa,Resto de extranjeros,0-14 días,389,25.2
+Lisboa,Resto de extranjeros,15-60 días,261,16.9
+Lisboa,Resto de extranjeros,61-120 días,206,13.4
+Lisboa,Resto de extranjeros,más de 120 días,686,44.5

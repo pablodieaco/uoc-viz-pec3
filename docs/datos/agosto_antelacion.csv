@@ -1,25 +1,9 @@
-hotel,origen,antelacion,reservas,adr_mediana
-Algarve,España,0-14 días,55,206
-Algarve,España,15-60 días,80,203
-Algarve,España,61-120 días,47,166
-Algarve,España,más de 120 días,28,165.35
-Algarve,Portugal,0-14 días,130,174.5
-Algarve,Portugal,15-60 días,69,179.83
-Algarve,Portugal,61-120 días,88,134.5
-Algarve,Portugal,más de 120 días,109,134.1
-Algarve,Resto de extranjeros,0-14 días,81,175.17
-Algarve,Resto de extranjeros,15-60 días,102,174.925
-Algarve,Resto de extranjeros,61-120 días,64,130.55
-Algarve,Resto de extranjeros,más de 120 días,184,118.05
-Lisboa,España,0-14 días,96,99.83500000000001
-Lisboa,España,15-60 días,70,96.25
-Lisboa,España,61-120 días,31,117.9
-Lisboa,España,más de 120 días,54,108.9
-Lisboa,Portugal,0-14 días,221,102.8
-Lisboa,Portugal,15-60 días,45,84
-Lisboa,Portugal,61-120 días,21,114.3
-Lisboa,Portugal,más de 120 días,66,85.295
-Lisboa,Resto de extranjeros,0-14 días,389,109
-Lisboa,Resto de extranjeros,15-60 días,261,125.1
-Lisboa,Resto de extranjeros,61-120 días,206,117.9
-Lisboa,Resto de extranjeros,más de 120 días,686,99
+hotel,antelacion,reservas,adr_mediana,noches_mediana
+Algarve,0-14 días,266,182.25,2
+Algarve,15-60 días,251,180.8,4
+Algarve,61-120 días,199,134,5
+Algarve,más de 120 días,321,126,7
+Lisboa,0-14 días,706,106,2
+Lisboa,15-60 días,376,113.445,3
+Lisboa,61-120 días,258,117.9,4
+Lisboa,más de 120 días,806,99,4

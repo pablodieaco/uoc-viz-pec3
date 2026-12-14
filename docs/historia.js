@@ -210,31 +210,34 @@ function origen(ancho) {
   };
 }
 
-function antelacion(ancho) {
+function antelacion() {
+  const orden = ["0-14 días", "15-60 días", "61-120 días", "más de 120 días"];
   return {
     $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+    width: "container", height: 280, padding: { right: 70, top: 10 },
     data: { url: "datos/agosto_antelacion.csv" },
-    transform: [renombraOrigen],
-    facet: facetaHotel(ancho),
-    spec: {
-      width: anchoFaceta(ancho), height: 260,
-      encoding: {
-        x: { field: "antelacion", type: "ordinal", title: "Días de antelación de la reserva",
-             sort: ["0-14 días", "15-60 días", "61-120 días", "más de 120 días"],
-             axis: { labelAngle: 0, grid: false, labelExpr: "replace(replace(datum.label, ' días', ''), 'más de ', '>')" } },
-        y: { field: "adr_mediana", type: "quantitative", title: "Precio mediano en agosto (€)" },
-        color: { field: "origen", type: "nominal", scale: { domain: ORIGEN.domain, range: ORIGEN.lineas }, legend: null }
-      },
-      layer: [
-        { mark: { type: "line", strokeWidth: 2 } },
-        { mark: { type: "point", filled: true, size: 70, stroke: "white", strokeWidth: 2, opacity: 1 },
-          encoding: { tooltip: [
-            { field: "origen", title: "Origen" }, { field: "antelacion", title: "Antelación" },
-            { field: "adr_mediana", type: "quantitative", format: ".0f", title: "Precio mediano (€)" },
-            { field: "reservas", type: "quantitative", title: "Reservas" }
-          ] } }
-      ]
-    }
+    encoding: {
+      x: { field: "antelacion", type: "ordinal", title: "Días de antelación de la reserva", sort: orden,
+           axis: { labelAngle: 0, grid: false, labelExpr: "replace(replace(datum.label, ' días', ''), 'más de ', '>')" } },
+      y: { field: "adr_mediana", type: "quantitative", title: "Precio mediano en agosto (€)", scale: { zero: false, domain: [80, 200] } },
+      color
+    },
+    layer: [
+      { mark: { type: "line", strokeWidth: 2 } },
+      { mark: { type: "point", filled: true, size: 70, stroke: "white", strokeWidth: 2, opacity: 1 },
+        encoding: { tooltip: [
+          { field: "hotel", title: "Hotel" }, { field: "antelacion", title: "Antelación" },
+          { field: "adr_mediana", type: "quantitative", format: ".0f", title: "Precio mediano (€)" },
+          { field: "noches_mediana", type: "quantitative", format: ".0f", title: "Noches (mediana)" },
+          { field: "reservas", type: "quantitative", title: "Reservas" }
+        ] } },
+      { transform: [{ filter: "datum.antelacion == '0-14 días' || datum.antelacion == 'más de 120 días'" }],
+        mark: { type: "text", dy: -14, fontWeight: "bold" },
+        encoding: { text: { field: "adr_mediana", type: "quantitative", format: ".0f" } } },
+      { transform: [{ filter: "datum.antelacion == 'más de 120 días'" }],
+        mark: { type: "text", align: "left", dx: 12, fontWeight: "bold" },
+        encoding: { text: { field: "hotel" } } }
+    ]
   };
 }
 
@@ -273,15 +276,19 @@ async function tablas() {
     MESES.map(k => [k, ...["Algarve", "Lisboa"].flatMap(h =>
       ["Portugal", "España", "Resto de extranjeros"].map(ori => pct(h, k, ori) + " %"))]));
   const a = await leer("datos/agosto_antelacion.csv");
-  tabla("t-antelacion", ["Hotel", "Origen", "Antelación", "Precio mediano (€)", "Reservas"],
-    a.map(d => [d.hotel, d.origen === "Resto de extranjeros" ? "Otros extranjeros" : d.origen, d.antelacion,
-                num(d.adr_mediana), num(d.reservas)]));
+  const ao = await leer("datos/antelacion_origen.csv");
+  const pctAnt = (h, ori, ant) => num((ao.find(d => d.hotel === h && d.origen === ori && d.antelacion === ant) || {}).pct_reservas);
+  tabla("t-antelacion", ["Hotel", "Antelación", "Precio mediano (€)", "Noches (mediana)", "Reservas",
+                         "% de las reservas de Portugal", "España", "Otros extranjeros"],
+    a.map(d => [d.hotel, d.antelacion, num(d.adr_mediana), num(d.noches_mediana), num(d.reservas),
+                ...["Portugal", "España", "Resto de extranjeros"].map(ori => pctAnt(d.hotel, ori, d.antelacion) + " %")]));
 }
 
 // ---- Arranque
 for (const [id, spec] of Object.entries(graficos)) vegaEmbed("#" + id, spec, OPCIONES);
 // Los gráficos con dos paneles (uno por hotel) necesitan el ancho en píxeles
-const facetados = { "g-dispersion": dispersion, "g-origen": origen, "g-antelacion": antelacion };
+const facetados = { "g-dispersion": dispersion, "g-origen": origen };
+vegaEmbed("#g-antelacion", antelacion(), OPCIONES);
 const anchos = {};
 function pintaFacetados(forzar) {
   for (const [id, crear] of Object.entries(facetados)) {
