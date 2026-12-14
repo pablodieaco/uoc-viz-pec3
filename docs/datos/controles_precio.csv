@@ -1,0 +1,31 @@
+control,hotel,ratio,mes_barato,mes_caro
+Todas las noches,Algarve,3.71,nov,ago
+Todas las noches,Lisboa,1.47,ene,ago
+Precio por persona,Algarve,2.82,feb,ago
+Precio por persona,Lisboa,1.45,dic,may
+Solo habitación A,Algarve,3.81,nov,ago
+Solo habitación A,Lisboa,1.41,feb,ago
+Solo parejas sin niños,Algarve,3.3,nov,ago
+Solo parejas sin niños,Lisboa,1.44,feb,may
+Solo clientes individuales,Algarve,3.88,nov,ago
+Solo clientes individuales,Lisboa,1.46,ene,ago
+Solo reservas por agencia online,Algarve,3.84,nov,ago
+Solo reservas por agencia online,Lisboa,1.48,ene,ago
+Solo sep 2015 - ago 2016,Algarve,3.68,nov,ago
+Solo sep 2015 - ago 2016,Lisboa,1.63,nov,ago
+Solo sep 2016 - ago 2017,Algarve,3.77,nov,ago
+Solo sep 2016 - ago 2017,Lisboa,1.49,ene,ago
+Sin duplicados,Algarve,3.72,nov,ago
+Sin duplicados,Lisboa,1.48,ene,ago
+Mediana en vez de media,Algarve,3.96,ene,ago
+Mediana en vez de media,Lisboa,1.52,nov,ago
+Solo alojamiento y desayuno,Algarve,3.86,nov,ago
+Solo alojamiento y desayuno,Lisboa,1.48,ene,ago
+Sin grupos ni empresas,Algarve,3.56,nov,ago
+Sin grupos ni empresas,Lisboa,1.45,ene,ago
+Solo portugueses,Algarve,4.31,nov,ago
+Solo portugueses,Lisboa,1.49,nov,ago
+Solo extranjeros,Algarve,3.48,nov,ago
+Solo extranjeros,Lisboa,1.47,ene,ago
+"Pareja, hab. A, desayuno, sin duplicados",Algarve,3.85,nov,ago
+"Pareja, hab. A, desayuno, sin duplicados",Lisboa,1.39,feb,may

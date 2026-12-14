@@ -1,0 +1,84 @@
+:root {
+  --algarve: #E69F00;   /* Okabe-Ito naranja: el calor del verano */
+  --lisboa: #0072B2;    /* Okabe-Ito azul */
+  --texto: #1f2328;
+  --texto-2: #57606a;
+  --linea: #d8dee4;
+  --fondo: #ffffff;
+  --fondo-2: #f6f8fa;
+  --ancho: 46rem;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+.pasos {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; justify-content: center;
+  padding: .55rem 1rem;
+  background: rgba(255,255,255,.95);
+  border-bottom: 1px solid var(--linea);
+  font-size: .85rem;
+}
+.pasos a { color: var(--texto-2); text-decoration: none; }
+.pasos a:hover, .pasos a.activo { color: var(--texto); text-decoration: underline; text-underline-offset: 3px; }
+
+.portada, section, footer { max-width: var(--ancho); margin: 0 auto; padding: 0 1.25rem; }
+.portada { padding-top: 4rem; padding-bottom: 2rem; }
+.antetitulo { color: var(--texto-2); text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.1; margin: .4rem 0 1rem; letter-spacing: -.01em; }
+.entradilla { font-size: 1.2rem; color: var(--texto-2); margin: 0 0 2rem; }
+
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.cifra { display: grid; grid-template-columns: auto 1fr; column-gap: .6rem; align-items: baseline;
+  padding: 1rem 1.1rem; background: var(--fondo-2); border-radius: 8px; }
+.cifra strong { font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.cifra span:last-child { grid-column: 1 / -1; color: var(--texto-2); font-size: .95rem; margin-top: .4rem; }
+.marca { width: .8rem; height: .8rem; border-radius: 50%; display: inline-block; }
+.marca.algarve, .leyenda i.algarve { background: var(--algarve); }
+.marca.lisboa, .leyenda i.lisboa { background: var(--lisboa); }
+
+section { padding-top: 3.5rem; scroll-margin-top: 2.5rem; }
+h2 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 .8rem; }
+h3 { font-size: 1.15rem; margin: 2.2rem 0 .5rem; }
+p { margin: 0 0 1rem; }
+/* El texto va en tinta de texto; el color del hotel lo lleva una marca, no las letras */
+.t-algarve, .t-lisboa { white-space: nowrap; }
+.t-algarve::before, .t-lisboa::before { content: ""; display: inline-block; width: .6rem; height: .6rem;
+  border-radius: 50%; margin-right: .3rem; vertical-align: .05em; }
+.t-algarve::before { background: var(--algarve); }
+.t-lisboa::before { background: var(--lisboa); }
+
+.leyenda { display: flex; gap: 1.2rem; font-size: .9rem; color: var(--texto-2); margin: 1.2rem 0 .2rem; }
+.leyenda i { display: inline-block; width: 1.1rem; height: .25rem; border-radius: 2px; margin-right: .4rem; vertical-align: middle; }
+
+.grafico { width: 100%; margin: .5rem 0 .3rem; }
+.grafico.vega-embed { width: 100%; display: flex; flex-direction: column; }
+.grafico .vega-bindings { order: -1; }
+.grafico .vega-bindings { margin-bottom: .6rem; font-size: .95rem; }
+.grafico .vega-bindings select { font: inherit; padding: .2rem .4rem; margin-left: .4rem; }
+.pie { font-size: .85rem; color: var(--texto-2); }
+.nota { font-size: .95rem; color: var(--texto-2); border-left: 3px solid var(--linea); padding-left: .8rem; }
+
+details { font-size: .9rem; margin-bottom: 1rem; }
+summary { cursor: pointer; color: var(--texto-2); }
+table { border-collapse: collapse; margin: .6rem 0; font-variant-numeric: tabular-nums; }
+th, td { padding: .2rem .7rem; border-bottom: 1px solid var(--linea); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 600; }
+
+.destacado { font-size: 1.3rem; line-height: 1.45; font-weight: 600; padding: 1.1rem 1.3rem;
+  background: var(--fondo-2); border-radius: 8px; }
+ul { padding-left: 1.2rem; }
+li { margin-bottom: .4rem; }
+
+footer { margin-top: 4rem; padding-top: 1.5rem; padding-bottom: 3rem; border-top: 1px solid var(--linea);
+  font-size: .85rem; color: var(--texto-2); }

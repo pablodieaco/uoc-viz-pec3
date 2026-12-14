@@ -1,0 +1,23 @@
+Filas originales: 119390
+Filas tras la limpieza del .R: 117395
+             ocupadas                                adr                            
+mes                 4      5      6      7      8      4      5      6      7      8
+hotel   anio                                                                        
+Algarve 2016    153.2  170.1  178.7  178.6  181.0   67.8   69.9   91.9  138.8  180.8
+        2017    162.7  172.2  174.2  176.7  179.4   84.4   81.4  112.8  167.1  198.5
+Lisboa  2016    191.9  199.6  192.7  210.3  216.7   99.5  111.4  108.9  114.2  120.0
+        2017    213.5  210.6  209.1  216.4  217.7  124.2  133.2  131.0  126.0  134.9
+
+Junio frente a la media de mayo y julio:
+  Algarve 2016: ocupación +2.5 %, precio -11.9 %
+  Algarve 2017: ocupación -0.1 %, precio -9.3 %
+  Lisboa 2016: ocupación -6.0 %, precio -3.4 %
+  Lisboa 2017: ocupación -2.1 %, precio +1.1 %
+
+Lisboa, precio medio por tipo de noche (2016-2017):
+mes          4      5      6      7      8
+finde                                     
+dom-jue  111.6  121.5  119.6  120.6  126.9
+vie-sáb  112.5  124.8  120.7  119.0  128.8
+
+Guardado b4_junio_lisboa.png

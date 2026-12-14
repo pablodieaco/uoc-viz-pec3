@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El verano no se paga igual · Algarve y Lisboa</title>
+<link rel="stylesheet" href="estilos.css">
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+
+<nav class="pasos" aria-label="Partes de la historia">
+  <a href="#contexto">1 · Contexto</a>
+  <a href="#ocupacion">2 · Ocupación</a>
+  <a href="#precio">3 · Precio</a>
+  <a href="#lleno">4 · Hotel lleno</a>
+  <a href="#controles">5 · ¿Otra explicación?</a>
+  <a href="#conclusion">6 · Conclusión</a>
+</nav>
+
+<header class="portada">
+  <p class="antetitulo">Dos hoteles portugueses · 2015-2017</p>
+  <h1>El verano no se paga igual</h1>
+  <p class="entradilla">Un hotel del Algarve y otro de Lisboa se llenan al mismo ritmo a lo largo del año.
+    Pero en agosto, la noche en el Algarve cuesta casi cuatro veces más que en noviembre; en Lisboa, solo la mitad más.</p>
+  <div class="cifras">
+    <div class="cifra"><span class="marca algarve"></span><strong>×3,7</strong><span>Algarve: de 51 € (nov.) a 190 € (ago.) por noche</span></div>
+    <div class="cifra"><span class="marca lisboa"></span><strong>×1,5</strong><span>Lisboa: de 87 € (ene.) a 128 € (ago.) por noche</span></div>
+  </div>
+</header>
+
+<main>
+
+<section id="contexto">
+  <h2>1 · Los datos</h2>
+  <p>El conjunto <em>Hotel booking demand</em> (Antonio, Almeida y Nunes, 2019) recoge unas 119.000 reservas
+    de dos hoteles de Portugal: un <strong class="t-lisboa">hotel urbano en Lisboa</strong> y un
+    <strong class="t-algarve">hotel de playa en el Algarve</strong>. Cada reserva dice cuándo se llega, cuántas noches,
+    quién viaja y cuánto se paga de media por noche.</p>
+  <p>Aquí cada reserva no cancelada se convierte en noches dormidas. Así se puede contar cuántas habitaciones
+    estaban ocupadas cada noche y cuánto costaban. Se usan dos años completos, de septiembre de 2015 a agosto de 2017,
+    para que cada mes cuente exactamente dos veces.</p>
+  <p class="nota">Son dos hoteles concretos, no «el Algarve» ni «Lisboa» en general.</p>
+</section>
+
+<section id="ocupacion">
+  <h2>2 · Se llenan al mismo ritmo</h2>
+  <p>Si el Algarve es un destino «de verano», cabría esperar que su hotel se vaciara en invierno mucho más que el de Lisboa.
+    No es así: en los dos, el mes más lleno tiene algo más del doble de habitaciones ocupadas que el más vacío
+    (<strong>×2,2</strong> en el Algarve y <strong>×2,1</strong> en Lisboa). Las dos curvas casi se superponen.</p>
+  <div class="leyenda"><span><i class="algarve"></i>Algarve</span><span><i class="lisboa"></i>Lisboa</span></div>
+  <div class="grafico" id="g-ocupacion" role="img"
+       aria-label="Índice de ocupación mensual de los dos hoteles; las dos curvas son casi iguales, con mínimo en enero y máximo en agosto."></div>
+  <p class="pie">Habitaciones ocupadas por noche, media de cada mes. Índice: media anual de cada hotel = 100.
+    Así se compara el ritmo, no el tamaño de cada hotel.</p>
+  <details><summary>Ver los datos en tabla</summary><div id="t-ocupacion"></div></details>
+</section>
+
+<section id="precio">
+  <h2>3 · Pero el precio, no</h2>
+  <p>Con el precio cambia todo. En el <strong class="t-algarve">Algarve</strong>, la noche pasa de <strong>51 €</strong>
+    en noviembre a <strong>190 €</strong> en agosto. En <strong class="t-lisboa">Lisboa</strong>, de 87 € en enero a 128 € en agosto.</p>
+  <p>Y hay un detalle llamativo: en septiembre el hotel del Algarve está igual de lleno que en agosto
+    (179 frente a 180 habitaciones por noche), pero cuesta <strong>la mitad</strong> (95 € frente a 190 €).</p>
+  <div class="grafico" id="g-precio" role="img"
+       aria-label="Precio medio por noche y mes. El Algarve sube en pico de 51 a 190 euros; Lisboa varía entre 87 y 128 euros."></div>
+  <p class="pie">Precio medio pagado por noche ocupada (<em>adr</em>), en euros. Pasa el cursor para ver cada mes.</p>
+  <details><summary>Ver los datos en tabla</summary><div id="t-precio"></div></details>
+</section>
+
+<section id="lleno">
+  <h2>4 · Lleno no significa caro</h2>
+  <p>Una explicación sencilla sería: «cuando el hotel ya no cabe más, sube el precio». Para comprobarlo,
+    se miran solo las noches en que cada hotel estaba <strong>casi lleno</strong> (al menos al 95 % de su máximo).</p>
+  <p>En <strong class="t-lisboa">Lisboa</strong>, una noche con el hotel lleno cuesta casi lo mismo de abril a septiembre:
+    entre 121 € y 128 €. En el <strong class="t-algarve">Algarve</strong>, la misma situación cuesta 77 € en mayo,
+    150 € en julio y 191 € en agosto. <strong>Allí el precio lo marca el calendario más que la ocupación.</strong></p>
+  <div class="leyenda"><span><i class="algarve"></i>Algarve</span><span><i class="lisboa"></i>Lisboa</span></div>
+  <div class="grafico" id="g-lleno" role="img"
+       aria-label="Precio medio de las noches con el hotel casi lleno, por mes. En Lisboa es casi plano; en el Algarve sube de mayo a agosto y baja en septiembre."></div>
+  <p class="pie">Solo noches con al menos el 95 % de la ocupación máxima observada en cada hotel, y solo los meses con
+    10 noches así o más (con menos, la media no es fiable).</p>
+  <details><summary>Ver los datos en tabla</summary><div id="t-lleno"></div></details>
+
+  <h3>Explóralo noche a noche</h3>
+  <p>Cada punto es una noche. Elige un mes para resaltarlo: en Lisboa, los puntos de cualquier mes se apilan en la misma
+    franja de precio cuando el hotel se llena; en el Algarve, cada mes ocupa su propia altura.</p>
+  <div class="grafico" id="g-dispersion" role="img"
+       aria-label="Gráfico de dispersión interactivo de ocupación frente a precio por noche, un panel por hotel, con un selector de mes."></div>
+  <p class="pie">Eje horizontal: habitaciones ocupadas respecto al máximo de cada hotel. Eje vertical: precio medio de esa noche.</p>
+</section>
+
+<section id="controles">
+  <h2>5 · ¿Y si es otra cosa?</h2>
+  <p>En agosto cambia quién viaja: en el Algarve hay más familias con niños (19 % frente a 3 % en noviembre),
+    más personas por habitación y menos habitaciones estándar (tipo A). También hay más media pensión.
+    ¿Explica eso la diferencia?</p>
+  <p>Se repitió el cálculo con 15 cortes distintos de los datos. En <strong>todos</strong>, el Algarve multiplica su precio
+    entre ×2,8 y ×4,3, y Lisboa entre ×1,4 y ×1,6. El cliente explica una parte (por persona, el ratio del Algarve baja a ×2,8),
+    pero no la diferencia.</p>
+  <div class="leyenda"><span><i class="algarve"></i>Algarve</span><span><i class="lisboa"></i>Lisboa</span></div>
+  <div class="grafico" id="g-controles" role="img"
+       aria-label="Para 15 controles, cociente entre el mes más caro y el más barato. El Algarve siempre está entre 2,8 y 4,3; Lisboa entre 1,4 y 1,6."></div>
+  <p class="pie">Cociente entre el precio medio del mes más caro y el del más barato, con cada filtro aplicado.
+    «Sin duplicados» quita unas 32.000 filas idénticas del conjunto original.</p>
+  <details><summary>Ver los datos en tabla</summary><div id="t-controles"></div></details>
+</section>
+
+<section id="conclusion">
+  <h2>6 · Qué nos dice</h2>
+  <p class="destacado">Los dos hoteles se llenan al mismo ritmo, pero solo el del Algarve convierte el verano en precio:
+    allí la tarifa la marca el calendario; en Lisboa, lo lleno que está el hotel.</p>
+  <p><strong>Para quien viaja:</strong> en el hotel del Algarve, junio y septiembre tienen casi la misma ocupación que agosto
+    y cuestan alrededor de la mitad. En Lisboa, elegir mes ahorra mucho menos.</p>
+  <h3>Lo que estos datos no dicen</h3>
+  <ul>
+    <li>Son <strong>dos hoteles</strong>. Otros hoteles de la misma zona pueden fijar precios de otra forma.</li>
+    <li>El precio es lo que se pagó de media por noche, no la tarifa publicada, y puede incluir comidas
+      (por eso se repite el cálculo solo con alojamiento y desayuno).</li>
+    <li>Por qué el Algarve fija así sus precios es una interpretación: puede pesar la venta anticipada a operadores turísticos,
+      con tarifas de temporada pactadas, o la mayor antelación de las reservas de verano. Los datos no lo miden.</li>
+    <li>Los datos acaban en 2017.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Datos: N. Antonio, A. de Almeida y L. Nunes (2019), «Hotel booking demand datasets», <em>Data in Brief</em> 22, 41-49.
+    Limpieza según el notebook de J. Minguillón (UOC). Análisis en R; gráficos con Vega-Lite.</p>
+  <p>PEC 3 · Visualización de datos (UOC) · Pablo Diego Acosta · diciembre de 2026.</p>
+</footer>
+
+<script src="historia.js"></script>
+</body>
+</html>

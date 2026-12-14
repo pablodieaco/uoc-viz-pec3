@@ -1,0 +1,9 @@
+{
+  "r.rpath.linux": "/home/pabdieaco/miniforge3/envs/uoc-viz-pec3/bin/R",
+  "r.rterm.linux": "/home/pabdieaco/miniforge3/envs/uoc-viz-pec3/bin/R",
+  "r.plot.useHttpgd": true,
+  "r.lsp.enabled": true,
+  "r.bracketedPaste": true,
+  "notebook.output.textLineLimit": 60,
+  "files.exclude": { "**/.ipynb_checkpoints": true }
+}

@@ -1,0 +1,32 @@
+
+Referencia, ocupación mes lleno/vacío: Algarve ×2.17  Lisboa ×2.08
+
+Precio: mes más caro / mes más barato (media por noche ocupada)
+1. Todas las noches (base)                       Algarve ×3.71 (nov→ago)   Lisboa ×1.47 (ene→ago)
+2. Precio por persona                            Algarve ×2.82 (feb→ago)   Lisboa ×1.45 (dic→may)
+3. Solo habitación tipo A (la más común)         Algarve ×3.81 (nov→ago)   Lisboa ×1.41 (feb→ago)
+4. Solo parejas sin niños                        Algarve ×3.30 (nov→ago)   Lisboa ×1.44 (feb→may)
+5. Solo clientes Transient (individuales)        Algarve ×3.88 (nov→ago)   Lisboa ×1.46 (ene→ago)
+6. Solo Online TA (agencias online)              Algarve ×3.84 (nov→ago)   Lisboa ×1.48 (ene→ago)
+7. Ciclo sep15-ago16                             Algarve ×3.68 (nov→ago)   Lisboa ×1.63 (nov→ago)
+7. Ciclo sep16-ago17                             Algarve ×3.77 (nov→ago)   Lisboa ×1.49 (ene→ago)
+8. Sin filas duplicadas                          Algarve ×3.72 (nov→ago)   Lisboa ×1.48 (ene→ago)
+9. Mediana en vez de media                       Algarve ×3.96   Lisboa ×1.52
+
+Explicaciones alternativas: ¿cambia el tipo de cliente en agosto frente a noviembre?
+
+Algarve:
+     pct_con_ninos  personas_media  pct_hab_A  pct_online_TA  pct_grupos  pct_portugal  antelacion_mediana  noches_media
+mes                                                                                                                     
+ago           19.1             2.3       40.5           46.7         0.1          36.2               144.0           7.2
+nov            3.2             1.8       64.3           39.8         3.1          21.6                33.0           6.5
+
+Lisboa:
+     pct_con_ninos  personas_media  pct_hab_A  pct_online_TA  pct_grupos  pct_portugal  antelacion_mediana  noches_media
+mes                                                                                                                     
+ago           14.5             2.2       65.5           64.1         3.0          10.5               138.0           4.5
+nov            3.1             1.8       80.7           51.6        15.1          18.3                44.0           3.8
+
+Algarve: ¿la ocupación toca techo en verano? Noches con ≥ 95 % del máximo observado
+  Algarve: máximo 184 habitaciones; noches cerca del techo por mes: {'feb': 4, 'mar': 13, 'abr': 13, 'may': 28, 'jun': 43, 'jul': 50, 'ago': 57, 'sep': 53, 'oct': 29, 'nov': 4, 'dic': 1}
+  Lisboa: máximo 225 habitaciones; noches cerca del techo por mes: {'ene': 1, 'feb': 2, 'mar': 13, 'abr': 25, 'may': 28, 'jun': 15, 'jul': 36, 'ago': 49, 'sep': 23, 'oct': 15, 'dic': 3}

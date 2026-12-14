@@ -1,0 +1,101 @@
+Filas originales: 119390
+Filas tras la limpieza del .R: 117395
+Filas duplicadas exactas tras limpiar: 31813
+
+=== A · Lisboa: portugueses frente a extranjeros ===
+Tasa de cancelación (False = Portugal):
+ extranjero
+False    0.667
+True     0.270
+Name: is_canceled, dtype: float64
+Peso de Portugal en TODAS las reservas: 38.4 %
+Peso de Portugal en reservas NO canceladas: 22.1 %
+% de huéspedes portugueses por mes (no canceladas):
+ mes
+January      27.1
+February     27.0
+March        20.5
+April        16.6
+May          18.1
+June         20.8
+July         23.4
+August       17.0
+September    26.8
+October      25.9
+November     24.1
+December     25.2
+ADR mediano de parejas por mes (€/noche):
+ grupo      Extranjeros  Portugal  dif_%
+mes                                    
+January           82.9      86.0   -3.7
+February          80.0      87.2   -8.2
+March             85.7      87.0   -1.6
+April            104.0      99.0    5.0
+May              118.8     110.0    8.0
+June             115.0     105.0    9.5
+July             109.8      96.1   14.2
+August           109.0      98.0   11.2
+September        111.7     108.0    3.4
+October           99.0      85.7   15.6
+November          85.7      79.2    8.2
+December          81.1      85.0   -4.6
+
+=== B · Estacionalidad y Santo António ===
+Habitaciones ocupadas por noche, media por mes (sep 2015-ago 2017):
+ hotel  City Hotel  Resort Hotel
+mes                            
+1           104.0          83.0
+2           148.0         116.0
+3           193.0         150.0
+4           203.0         158.0
+5           205.0         171.0
+6           201.0         176.0
+7           213.0         178.0
+8           217.0         180.0
+9           197.0         179.0
+10          191.0         163.0
+11          131.0         121.0
+12          107.0          94.0
+Resort Hotel: pico/valle = 2.17; jul+ago = 20.2 % de la media anual acumulada
+City Hotel: pico/valle = 2.08; jul+ago = 20.4 % de la media anual acumulada
+
+Reservas por mes contadas a lo bruto (sesgo de los 3 julios/agostos):
+hotel      City Hotel  Resort Hotel
+mes                                
+January          2193          1811
+February         2987          2256
+March            3985          2515
+April            3955          2493
+May              4475          2474
+June             4293          2001
+July             4683          3082
+August           5266          3213
+September        4180          2077
+October          4217          2502
+November         2607          1918
+December         2276          1927
+
+Lisboa junio 2016: ocupación media 193, ADR medio 108.9 €
+  Noches 12 y 13 de junio: {Timestamp('2016-06-12 00:00:00'): {'ocupadas': 170, 'adr_medio': 109.7}, Timestamp('2016-06-13 00:00:00'): {'ocupadas': 137, 'adr_medio': 110.2}}
+  Top 5 noches de junio por ocupación: ['25/06 (Sat)', '24/06 (Fri)', '02/06 (Thu)', '16/06 (Thu)', '03/06 (Fri)']
+
+Lisboa junio 2017: ocupación media 209, ADR medio 131.0 €
+  Noches 12 y 13 de junio: {Timestamp('2017-06-12 00:00:00'): {'ocupadas': 200, 'adr_medio': 133.1}, Timestamp('2017-06-13 00:00:00'): {'ocupadas': 203, 'adr_medio': 128.8}}
+  Top 5 noches de junio por ocupación: ['26/06 (Mon)', '21/06 (Wed)', '06/06 (Tue)', '07/06 (Wed)', '20/06 (Tue)']
+
+=== C · Los españoles ===
+Reservas no canceladas por origen y hotel:
+ origen        España  Portugal  Resto de extranjeros
+hotel                                               
+City Hotel      3254      9980                 31881
+Resort Hotel    3058      9714                 15089
+                                   adr_mediano  adr_persona_mediano  noches_medianas  gasto_estancia_mediano  pct_solo_finde  pct_llega_vie_sab  pct_con_ninos
+hotel        origen                                                                                                                                           
+City Hotel   España                      101.0                 54.0              3.0                   252.8             6.8               31.9           10.6
+             Portugal                     90.0                 56.3              2.0                   181.0             9.3               33.0            5.6
+             Resto de extranjeros        105.3                 54.0              3.0                   300.0             6.1               29.3            7.4
+Resort Hotel España                       87.2                 44.0              3.0                   240.2             6.1               39.8            9.8
+             Portugal                     70.0                 43.0              2.0                   136.0             9.6               32.2            8.6
+             Resto de extranjeros         74.0                 40.0              5.0                   336.4             4.6               26.4            6.6
+City Hotel: España frente al resto de extranjeros, ADR/persona en el mismo mes: mediana +7.4 % (rango -10.5 a +35.6)
+Resort Hotel: España frente al resto de extranjeros, ADR/persona en el mismo mes: mediana +13.8 % (rango +4.6 a +43.5)
